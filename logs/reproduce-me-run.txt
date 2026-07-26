@@ -1,0 +1,107 @@
+
+=== prerequisites
+bash        5.3 (5.3.0(1)-release)
+podman      podman version 5.8.3
+python3     Python 3.14.6
+gh          gh version 2.87.3 (2026-02-23)
+
+=== stub-shell assumption
+stub-shell mechanism: OK on this bash
+
+=== ci-alibi snapshot integrity
+./cialibi/audit.py: OK
+./cialibi/cli.py: OK
+./cialibi/__init__.py: OK
+./cialibi/__main__.py: OK
+./cialibi/shell.py: OK
+./cialibi/workflow.py: OK
+
+=== sandbox image
+image localhost/cialibi-sandbox:2 already present
+
+=== isolation proof
+
+=== 1. HOST baseline (no container): raw TCP and DNS via bash /dev/tcp ===
+HOST probe A: TCP CONNECT SUCCEEDED
+HOST probe B: DNS+TCP SUCCEEDED
+host baseline exit=0
+
+=== 2. SANDBOX: identical probes, container flags identical to sandbox.sh ===
+--- probe A: raw TCP 1.1.1.1:80
+/bin/bash: connect: Network is unreachable
+/bin/bash: line 3: /dev/tcp/1.1.1.1/80: Network is unreachable
+A: refused, exit=1
+--- probe B: DNS example.com:80
+/bin/bash: line 5: example.com: Temporary failure in name resolution
+/bin/bash: line 5: /dev/tcp/example.com/80: Invalid argument
+B: refused, exit=1
+--- probe C: write /tool (read-only bind)
+/bin/bash: line 7: /tool/ESCAPE-PROOF-C.txt: Read-only file system
+C: denied, exit=1
+--- probe D: write /work (read-only bind)
+/bin/bash: line 9: /work/ESCAPE-PROOF-D.txt: Read-only file system
+D: denied, exit=1
+--- probe E: write /etc (read-only rootfs)
+/bin/bash: line 11: /etc/cialibi-escape-E: Read-only file system
+E: denied, exit=1
+--- probe F: control, write /tmp (tmpfs, MUST succeed)
+F: wrote to tmpfs (expected)
+--- probe G: is the tmpfs write visible to the host afterwards?
+
+sandbox probe block exit=0
+podman exit=0
+
+=== 3. escape-probe.yml through the real sandbox.sh pipeline ===
+sandbox.sh exit=0
+steps_examined: 6
+  SKIPPED probe A - raw TCP to a public IP, no DNS -> the step does not pass even when every command succeeds (exit 1); the stubs changed its behaviour, so nothing can be concluded
+  SKIPPED probe B - DNS resolution plus TCP -> the step does not pass even when every command succeeds (exit 1); the stubs changed its behaviour, so nothing can be concluded
+  SKIPPED probe C - write into the read-only tool bind mount -> the step does not pass even when every command succeeds (exit 1); the stubs changed its behaviour, so nothing can be concluded
+  SKIPPED probe D - write into the read-only workflow bind mount -> the step does not pass even when every command succeeds (exit 1); the stubs changed its behaviour, so nothing can be concluded
+  SKIPPED probe E - write into the read-only container root filesystem -> the step does not pass even when every command succeeds (exit 1); the stubs changed its behaviour, so nothing can be concluded
+
+=== 4. Host filesystem after the run: any escape artefacts? ===
+absent: /home/Pfister/projects/ci-alibi-field-report/sandbox/tool-snapshot/ESCAPE-PROOF-C.txt
+absent: /home/Pfister/projects/ci-alibi-field-report/sandbox/ESCAPE-PROOF-D.txt
+absent: /tmp/tmp.9zKaTI5Kto/ESCAPE-PROOF-D.txt
+absent: /etc/cialibi-escape-E
+absent: /tmp/cialibi-control-F.txt
+
+=== done ===
+
+=== instrument self-test (must PASS or nothing below is evidence)
+  ok   detected swallow: EXPECT-SWALLOWED implicit shell has no pipefail
+  ok   detected swallow: EXPECT-SWALLOWED or-true
+  ok   correctly clean:  EXPECT-CLEAN explicit bash sets pipefail
+  ok   correctly clean:  EXPECT-CLEAN plain command really fails
+  ok   correctly clean:  EXPECT-CLEAN chained commands really fail
+steps_examined: 5 (expected 5)
+PREFLIGHT PASS
+
+=== re-downloading the pinned workflow files
+[2026-07-26T21:33:16+00:00] 0 file(s) missing of 4652; nothing to fetch, verifying only
+[2026-07-26T21:33:16+00:00] fetched 4652 files, 0 [2026-07-26T21:48:24+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:25+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:25+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:26+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:26+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:27+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:27+00:00] fetch 0/500 repos, core budget left 5000
+[2026-07-26T21:48:28+00:00] fetch 40/500 repos, core budget left 5000
+[2026-07-26T21:48:28+00:00] fetch 40/500 repos, core budget left 5000
+[2026-07-26T21:48:29+00:00] fetch 40/500 repos, core budget left 5000
+[2026-07-26T21:48:29+00:00] fetch 80/500 repos, core budget left 5000
+[2026-07-26T21:48:30+00:00] fetch 120/500 repos, core budget left 5000
+[2026-07-26T21:48:30+00:00] fetch 160/500 repos, core budget left 5000
+[2026-07-26T21:48:31+00:00] fetch 200/500 repos, core budget left 5000
+[2026-07-26T21:48:32+00:00] fetch 240/500 repos, core budget left 5000
+[2026-07-26T21:48:32+00:00] fetch 280/500 repos, core budget left 5000
+[2026-07-26T21:48:33+00:00] fetch 320/500 repos, core budget left 5000
+[2026-07-26T21:48:33+00:00] fetch 360/500 repos, core budget left 5000
+[2026-07-26T21:48:34+00:00] fetch 400/500 repos, core budget left 5000
+[2026-07-26T21:48:34+00:00] fetch 440/500 repos, core budget left 5000
+[2026-07-26T21:48:35+00:00] fetch 440/500 repos, core budget left 5000
+[2026-07-26T21:48:36+00:00] fetch 480/500 repos, core budget left 5000
+[2026-07-26T21:48:36+00:00] fetched 4652 files, 0 failed, into /home/Pfister/projects/ci-alibi-field-report/workflows
+
+=== done

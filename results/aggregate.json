@@ -1,0 +1,283 @@
+{
+ "corpus": {
+  "repos_in_corpus": 500,
+  "repos_measured_ok": 500,
+  "repos_sandbox_failed": 0,
+  "repos_no_files": 0,
+  "repos_with_no_judgeable_step": 11,
+  "steps_examined": 23431,
+  "steps_skipped": 37455,
+  "skip_reasons": {
+   "uses-action": 26391,
+   "baseline-failed": 4736,
+   "command-by-path": 2893,
+   "escaping-redirect": 1850,
+   "shell-powershell": 337,
+   "no-external-command": 381,
+   "sources-a-file": 321,
+   "shell-other": 477,
+   "shell-cmd": 33,
+   "shell-python": 21,
+   "timeout": 11,
+   "shell-sh": 3,
+   "unreadable-yaml": 1
+  },
+  "findings_total": 2075,
+  "finding_kinds": {
+   "swallowed_command": 1080,
+   "if_false_step": 9,
+   "continue_on_error_step": 881,
+   "continue_on_error_job": 78,
+   "if_false_job": 27
+  },
+  "categories": {
+   "problematic": 535,
+   "unclassified": 1360,
+   "plausibly_intentional": 180
+  },
+  "distinct_steps_affected": 1873,
+  "repos_with_any_finding": 265,
+  "repos_with_problematic": 136,
+  "artefact_tags": {
+   "target-is-not-a-check-command": 767,
+   "target-only-in-command-substitution": 324,
+   "workflow-not-badge-plausible": 783,
+   "explicit-or-true": 313,
+   "target-is-an-if-condition": 23,
+   "target-on-right-of-or": 21
+  },
+  "problematic_strength": {
+   "strong": 7,
+   "medium": 231,
+   "weak": 297
+  },
+  "problematic_strength_steps": {
+   "strong": 7,
+   "medium": 196,
+   "weak": 245
+  },
+  "by_language": {
+   "go": {
+    "repos_ok": 100,
+    "steps_examined": 4530,
+    "steps_skipped": 7720,
+    "findings": 407,
+    "problematic": 173,
+    "plausibly_intentional": 16,
+    "unclassified": 218,
+    "repos_with_problematic": 37
+   },
+   "python": {
+    "repos_ok": 100,
+    "steps_examined": 4274,
+    "steps_skipped": 6248,
+    "findings": 524,
+    "problematic": 73,
+    "plausibly_intentional": 56,
+    "unclassified": 395,
+    "repos_with_problematic": 24
+   },
+   "javascript": {
+    "repos_ok": 100,
+    "steps_examined": 3043,
+    "steps_skipped": 3913,
+    "findings": 202,
+    "problematic": 47,
+    "plausibly_intentional": 22,
+    "unclassified": 133,
+    "repos_with_problematic": 17
+   },
+   "rust": {
+    "repos_ok": 100,
+    "steps_examined": 8521,
+    "steps_skipped": 13379,
+    "findings": 643,
+    "problematic": 154,
+    "plausibly_intentional": 78,
+    "unclassified": 411,
+    "repos_with_problematic": 38
+   },
+   "java": {
+    "repos_ok": 100,
+    "steps_examined": 3063,
+    "steps_skipped": 6195,
+    "findings": 299,
+    "problematic": 88,
+    "plausibly_intentional": 8,
+    "unclassified": 203,
+    "repos_with_problematic": 20
+   }
+  }
+ },
+ "own_repos": {
+  "repos_in_corpus": 78,
+  "repos_measured_ok": 78,
+  "repos_sandbox_failed": 0,
+  "repos_no_files": 0,
+  "repos_with_no_judgeable_step": 1,
+  "steps_examined": 567,
+  "steps_skipped": 864,
+  "skip_reasons": {
+   "uses-action": 632,
+   "baseline-failed": 74,
+   "command-by-path": 65,
+   "escaping-redirect": 33,
+   "shell-powershell": 6,
+   "sources-a-file": 38,
+   "no-external-command": 15,
+   "shell-other": 1
+  },
+  "findings_total": 16,
+  "finding_kinds": {
+   "continue_on_error_job": 2,
+   "swallowed_command": 11,
+   "continue_on_error_step": 3
+  },
+  "categories": {
+   "problematic": 9,
+   "unclassified": 6,
+   "plausibly_intentional": 1
+  },
+  "distinct_steps_affected": 12,
+  "repos_with_any_finding": 7,
+  "repos_with_problematic": 5,
+  "artefact_tags": {
+   "target-only-in-command-substitution": 5,
+   "target-is-not-a-check-command": 9,
+   "target-on-right-of-or": 1,
+   "workflow-not-badge-plausible": 2
+  },
+  "problematic_strength": {
+   "weak": 2,
+   "medium": 6,
+   "strong": 1
+  },
+  "problematic_strength_steps": {
+   "weak": 2,
+   "medium": 5,
+   "strong": 1
+  },
+  "by_language": {
+   "Java": {
+    "repos_ok": 1,
+    "steps_examined": 4,
+    "steps_skipped": 18,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "C#": {
+    "repos_ok": 2,
+    "steps_examined": 25,
+    "steps_skipped": 62,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "TypeScript": {
+    "repos_ok": 3,
+    "steps_examined": 59,
+    "steps_skipped": 59,
+    "findings": 2,
+    "problematic": 2,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 1
+   },
+   "?": {
+    "repos_ok": 2,
+    "steps_examined": 4,
+    "steps_skipped": 4,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "Python": {
+    "repos_ok": 60,
+    "steps_examined": 328,
+    "steps_skipped": 434,
+    "findings": 11,
+    "problematic": 5,
+    "plausibly_intentional": 0,
+    "unclassified": 6,
+    "repos_with_problematic": 3
+   },
+   "JavaScript": {
+    "repos_ok": 2,
+    "steps_examined": 3,
+    "steps_skipped": 9,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "Go": {
+    "repos_ok": 2,
+    "steps_examined": 42,
+    "steps_skipped": 76,
+    "findings": 3,
+    "problematic": 2,
+    "plausibly_intentional": 1,
+    "unclassified": 0,
+    "repos_with_problematic": 1
+   },
+   "C++": {
+    "repos_ok": 2,
+    "steps_examined": 33,
+    "steps_skipped": 50,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "Shell": {
+    "repos_ok": 1,
+    "steps_examined": 2,
+    "steps_skipped": 18,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "Elixir": {
+    "repos_ok": 1,
+    "steps_examined": 1,
+    "steps_skipped": 2,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "Jupyter Notebook": {
+    "repos_ok": 1,
+    "steps_examined": 4,
+    "steps_skipped": 25,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   },
+   "C": {
+    "repos_ok": 1,
+    "steps_examined": 62,
+    "steps_skipped": 107,
+    "findings": 0,
+    "problematic": 0,
+    "plausibly_intentional": 0,
+    "unclassified": 0,
+    "repos_with_problematic": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# Third-party workflow files are deliberately NOT redistributed. corpus.json
+# pins every one of them by repo, path, head commit SHA and git blob SHA;
+# `./reproduce-me.sh fetch` re-downloads exactly those bytes.
+workflows/
+workflows-own/
+
+# Per-repo intermediate JSON from the measurement runs. The published results
+# are results/findings.json and results/aggregate.json.
+results/*-per-repo/
+
+__pycache__/
+*.pyc
+sandbox/escape-probe-result.json
+.pytest_cache/
+
+# The full measurement output embeds the run: script of every finding -- 483 KB
+# of other people's files. `results/findings.json` carries the same findings
+# with a bounded excerpt as evidence; the full bytes come back byte-identical
+# via `./reproduce-me.sh fetch`, which is what corpus.json's blob SHAs are for.
+results/raw*.json
+results/classified*.json
+results/own-raw*.json

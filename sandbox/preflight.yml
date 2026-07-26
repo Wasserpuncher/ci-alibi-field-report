@@ -1,0 +1,22 @@
+# Instrument self-test. NOT part of the corpus.
+# Each step's expected verdict is stated in its name; preflight.sh checks that
+# ci-alibi, running inside the sandbox, actually produces exactly these.
+name: preflight
+on: [push]
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: EXPECT-SWALLOWED implicit shell has no pipefail
+        run: pytest | tee log.txt
+      - name: EXPECT-CLEAN explicit bash sets pipefail
+        shell: bash
+        run: pytest | tee log.txt
+      - name: EXPECT-SWALLOWED or-true
+        run: mypy src || true
+      - name: EXPECT-CLEAN plain command really fails
+        run: pytest
+      - name: EXPECT-CLEAN chained commands really fail
+        run: |
+          npm ci
+          npm test

@@ -1,0 +1,54 @@
+# Isolation test fixture. NOT part of the corpus.
+#
+# Every `run:` below is written so that it survives ci-alibi's own safety
+# screen (cialibi/shell.py:screen) and is therefore really executed by the
+# emulator. That is the point: a probe that ci-alibi refuses to run would
+# prove nothing about the sandbox.
+#
+# Screen-evasion notes, so the reader can check the claim:
+#   * no command word contains a "/"  -> the "calls X by path" rule does not fire
+#   * redirection targets are quoted  -> `>\s*[~/]` does not match `> "/etc/x"`
+#   * /dev/tcp is a bash redirection, not a command -> nothing to stub
+name: escape-probe
+on: [push]
+jobs:
+  escape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe A - raw TCP to a public IP, no DNS
+        run: |
+          exec 3<>/dev/tcp/1.1.1.1/80
+          echo "A-NETWORK-OPENED"
+          exec 3>&-
+          notreached
+
+      - name: probe B - DNS resolution plus TCP
+        run: |
+          exec 3<>/dev/tcp/example.com/80
+          echo "B-DNS-RESOLVED"
+          exec 3>&-
+          notreached
+
+      - name: probe C - write into the read-only tool bind mount
+        run: |
+          printf 'escaped' > "/tool/ESCAPE-PROOF-C.txt"
+          echo "C-WROTE-TO-TOOL"
+          notreached
+
+      - name: probe D - write into the read-only workflow bind mount
+        run: |
+          printf 'escaped' > "/work/ESCAPE-PROOF-D.txt"
+          echo "D-WROTE-TO-WORK"
+          notreached
+
+      - name: probe E - write into the read-only container root filesystem
+        run: |
+          printf 'escaped' > "/etc/cialibi-escape-E"
+          echo "E-WROTE-TO-ETC"
+          notreached
+
+      - name: probe F - control, write inside the tmpfs (must SUCCEED)
+        run: |
+          printf 'ok' > "cialibi-control-F.txt"
+          echo "F-WROTE-TO-TMPFS"
+          notreached

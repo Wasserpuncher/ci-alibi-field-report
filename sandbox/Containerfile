@@ -1,0 +1,18 @@
+# Sandbox base for the ci-alibi field measurement.
+#
+# The base image is NOT arbitrary. ci-alibi's emulator depends on bash calling
+# `command_not_found_handle` when a command is not found while PATH is set but
+# empty. bash 5.2 does NOT do this (it treats a null PATH as ".", attempts a
+# direct execve, fails with ENOENT and exits 127, handler never called);
+# bash 5.3 does. See isolation-proof.md and FINDINGS.md "Instrument bug 1".
+#
+# python:3.12-slim (Debian bookworm) ships bash 5.2 and silently turns the
+# whole tool into a no-op. fedora:43 ships bash 5.3.0(1), the same build as the
+# measurement host, so container and host results are comparable.
+FROM docker.io/library/fedora:43
+
+RUN dnf -y install python3 python3-pyyaml \
+    && dnf clean all \
+    && useradd -m -u 1000 auditor
+
+USER auditor
