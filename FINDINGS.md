@@ -365,8 +365,9 @@ statement in this report even though no finding changed.
 
 While this report was being written, `cialibi/shell.py` was changed again to
 set `STUB_PATH = "/nonexistent"` instead of `PATH = ""` — the fix suggested in
-section 7, bug 1. The whole corpus was re-measured against it
-(`results/raw-v3.json`, snapshot `sandbox/tool-snapshot-v3`):
+section 7, bug 1. The whole corpus was re-measured against it (snapshot
+`sandbox/tool-snapshot-v3`; the per-repo output is rebuilt locally by
+`./reproduce-me.sh all` and is not committed — see the deliverables table):
 
 | | measured snapshot (`PATH=""`) | live tool (`PATH=/nonexistent`) |
 | --- | ---: | ---: |
@@ -467,7 +468,9 @@ Including the unflattering ones.
     `is_plausibly_intentional` gained comment detection after the first pass
     showed 1 `strong` finding in 1 080. Both revisions and their before/after
     numbers are in section 11. A reader who considers this post-hoc should use
-    the v1 numbers, preserved in `results/classified-rule-v1.json`.
+    the v1 numbers, which are stated in full in section 11 and can be rebuilt
+    with `./reproduce-me.sh all` (the classified JSON itself is not committed —
+    see the deliverables table).
 
 ---
 
